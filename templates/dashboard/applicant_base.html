@@ -1,0 +1,78 @@
+{% load static %}<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MaSCAMS - Management Students College Admission Management System</title>
+
+    <link href="{% static 'staffui/css/bootstrap.css' %}" rel="stylesheet" />
+    <link href="{% static 'staffui/css/font-awesome.css' %}" rel="stylesheet" />
+    <link href="{% static 'staffui/css/basic.css' %}" rel="stylesheet" />
+    <link href="{% static 'staffui/css/custom.css' %}" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type="text/css" />
+    <style>
+        /* the applicant title is longer than the admin one, so keep it on one line */
+        .header-right h1 { margin-top: 0; font-size: 26px; }
+        @media (min-width: 992px) { .header-right h1 { white-space: nowrap; } }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div id="wrapper">
+        <nav class="navbar navbar-default navbar-cls-top" role="navigation" style="margin-bottom: 0">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".sidebar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="{% url 'applicant_dashboard' %}">MaSCAMS</a>
+            </div>
+            <div class="header-right">
+                <h1>MaSCAMS - Management Students College Admission Management System</h1>
+            </div>
+        </nav>
+
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    <li>
+                        <div class="user-img-div">
+                            <div class="inner-text">
+                                {{ request.session.username }}
+                                <br />
+                                <small>Login : {% now "d-m-Y h:i:s" %}</small><br />
+                                <a href="{% url 'logout' %}" style="color: wheat;"><i class="fa fa-ban"></i> Logout</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a class="active-menu" href="{% url 'applicant_dashboard' %}"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li><a href="{% url 'applicant_dashboard' %}"><i class="fa fa-flash"></i>Profile</a></li>
+                    <li><a href="{% url 'allotment_slip' %}"><i class="fa fa-bell"></i>Allotment</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div id="page-wrapper">
+            <div id="page-inner">
+                <div>
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+                    {% endfor %}
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-sec">
+        &copy; 2023 MaSCAMS | Design By : <a href="" target="_blank">ABHISHEK SAJAN</a>
+    </div>
+
+    <script src="{% static 'staffui/js/jquery-1.10.2.js' %}"></script>
+    <script src="{% static 'staffui/js/bootstrap.js' %}"></script>
+    <script src="{% static 'staffui/js/jquery.metisMenu.js' %}"></script>
+    <script src="{% static 'staffui/js/custom.js' %}"></script>
+</body>
+</html>

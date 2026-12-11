@@ -1,0 +1,273 @@
+{% extends 'dashboard/staff_base.html' %}
+{% load static %}
+
+{% block head %}
+<style>
+    /* Dashboard spacing */
+    #page-inner .dash-row { margin-bottom: 30px; }
+    #page-inner .panel { margin-bottom: 0; }
+    .main-box { padding: 28px 15px 22px; margin-bottom: 0; border-radius: 4px; }
+    .main-box .stat-number { color: #fff; font-size: 34px; font-weight: 800; line-height: 1; margin: 14px 0 10px; }
+    .main-box h5 { margin: 0; }
+    .page-subhead-line { margin-bottom: 30px; }
+    .dash-table > tbody > tr > td, .dash-table > thead > tr > th { vertical-align: middle; padding: 10px 12px; }
+    .dash-empty { color: #888; font-style: italic; padding: 8px 0; margin: 0; }
+    .dash-dates { margin: 0; }
+    .dash-dates dt { font-weight: 600; color: #555; float: left; width: 55%; clear: left; padding: 6px 0; border-bottom: 1px solid #eee; }
+    .dash-dates dd { margin-left: 55%; padding: 6px 0; border-bottom: 1px solid #eee; text-align: right; }
+    .dash-summary .list-group-item { border-left: 0; border-right: 0; }
+    .dash-summary .list-group-item:first-child { border-top: 0; }
+    .dash-summary .list-group-item:last-child { border-bottom: 0; }
+    .panel-body.has-list { padding: 0; }
+    .panel-body.has-list .list-group { margin-bottom: 0; }
+    .panel-body.has-list .list-group-item { border-left: 0; border-right: 0; }
+    .panel-body.has-list .list-group-item:first-child { border-top: 0; border-radius: 0; }
+    .panel-body.has-list .list-group-item:last-child { border-bottom: 0; border-radius: 0; }
+    .panel-footer-note { padding: 10px 15px; color: #888; font-size: 12px; }
+</style>
+{% endblock %}
+
+{% block staff_content %}
+<div class="row dash-row">
+    <div class="col-md-12">
+        <h1 class="page-head-line">DASHBOARD</h1>
+        <h1 class="page-subhead-line">Make it Easy for Admission Process</h1>
+    </div>
+</div>
+
+<!-- Seat and join totals -->
+<div class="row dash-row">
+    <div class="col-md-4">
+        <div class="main-box mb-red">
+            <a href="#">
+                <i class="fa fa-bolt fa-5x"></i>
+                <div class="stat-number">{{ management_seats }}</div>
+                <h5>Management Seats Available</h5>
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="main-box mb-dull">
+            <a href="#">
+                <i class="fa fa-plug fa-5x"></i>
+                <div class="stat-number">{{ vip_seats }}</div>
+                <h5>Special Seats</h5>
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="main-box mb-pink">
+            <a href="#">
+                <i class="fa fa-dollar fa-5x"></i>
+                <div class="stat-number">{{ total_joined }}</div>
+                <h5>Total Join</h5>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Quotes + slideshow | Admission schedule -->
+<div class="row dash-row">
+    <div class="col-md-8">
+        <div style="margin-bottom: 30px;">
+<div id="reviews" class="carousel slide" data-ride="carousel">
+
+                                    <div class="carousel-inner">
+                                         <div class="item active">
+                                            <div class="col-md-10 col-md-offset-1">
+
+                                                <h4><i class="fa fa-quote-left"></i>““Creativity is the key to success in the future, and primary education is where teachers can bring creativity in children at that level”<br />“If you want to shine like a sun, first burn like a sun.”<i class="fa fa-quote-right"></i></h4>
+                                                <div class="user-img pull-right">
+                                                    <img src="{% static 'staffui/img/user.jpg' %}" alt="" class="img-u image-responsive" />
+                                                </div>
+                                                <h5 class="pull-right"><strong class="c-black">Dr. A P J Abdul Kalam </strong></h5>
+                                            </div>
+                                        </div>
+                                        <div class="item">
+
+                                            <div class="col-md-10 col-md-offset-1">
+
+                                                <h4><i class="fa fa-quote-left"></i>“A man's mind, stretched by new ideas, may never return to its original dimensions.” <i class="fa fa-quote-right"></i></h4>
+                                                <div class="user-img pull-right">
+                                                    <img src="{% static 'staffui/img/user01.jpg' %}" alt="" class="img-u image-responsive" />
+                                                </div>
+                                                <h5 class="pull-right"><strong class="c-black">Oliver Wendell Holmes Jr.
+
+</strong></h5>
+                                            </div>
+                                        </div>
+                                        <div class="item">
+                                            <div class="col-md-10 col-md-offset-1">
+
+                                                <h4><i class="fa fa-quote-left"></i>“Anyone who has never made a mistake has never tried anything new.” <i class="fa fa-quote-right"></i></h4>
+                                                <div class="user-img pull-right">
+                                                    <img src="{% static 'staffui/img/user03.jpg' %}" alt="" class="img-u image-responsive" />
+                                                </div>
+                                                <h5 class="pull-right"><strong class="c-black">Albert Einstein</strong></h5>
+                                            </div>
+
+                                        </div>
+                                        <div class="item">
+                                            <div class="col-md-10 col-md-offset-1">
+
+                                                <h4><i class="fa fa-quote-left"></i>“Keep away from people who try to belittle your ambitions. Small people always do that, but the really great make you feel that you, too, can become great.”<i class="fa fa-quote-right"></i></h4>
+                                                <div class="user-img pull-right">
+                                                    <img src="{% static 'staffui/img/user02.jpg' %}" alt="" class="img-u image-responsive" />
+                                                </div>
+                                                <h5 class="pull-right"><strong class="c-black">Mark Twain</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--INDICATORS-->
+                                    <ol class="carousel-indicators">
+                                        <li data-target="#reviews" data-slide-to="0" class="active"></li>
+                                        <li data-target="#reviews" data-slide-to="1"></li>
+                                        <li data-target="#reviews" data-slide-to="2"></li>
+                                        <li data-target="#reviews" data-slide-to="3"></li>
+                                    </ol>
+                                    <!--PREVIUS-NEXT BUTTONS-->
+
+                                </div>
+        </div>
+<div class="panel panel-default">
+
+                            <div id="carousel-example" class="carousel slide" data-ride="carousel" style="border: 5px solid #000;">
+
+                                <div class="carousel-inner">
+                                    <div class="item active">
+
+                                        <img src="{% static 'staffui/img/slideshow/1.jpg' %}" alt="" />
+
+                                    </div>
+                                    <div class="item">
+                                        <img src="{% static 'staffui/img/slideshow/2.jpg' %}" alt="" />
+
+                                    </div>
+                                    <div class="item">
+                                        <img src="{% static 'staffui/img/slideshow/3.jpg' %}" alt="" />
+
+                                    </div>
+                                </div>
+                                <!--INDICATORS-->
+                                <ol class="carousel-indicators">
+                                    <li data-target="#carousel-example" data-slide-to="0" class="active"></li>
+                                    <li data-target="#carousel-example" data-slide-to="1"></li>
+                                    <li data-target="#carousel-example" data-slide-to="2"></li>
+                                </ol>
+                                <!--PREVIUS-NEXT BUTTONS-->
+                                <a class="left carousel-control" href="#carousel-example" data-slide="prev">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                </a>
+                                <a class="right carousel-control" href="#carousel-example" data-slide="next">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                </a>
+                            </div>
+                        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-info">
+            <div class="panel-heading"><i class="fa fa-calendar fa-fw"></i> Admission Schedule</div>
+            <div class="panel-body">
+                {% if latest_notification %}
+                    <p style="margin-bottom: 14px;"><strong>{{ latest_notification.notificationdesc }}</strong></p>
+                    <dl class="dash-dates">
+                        <dt>Apply from</dt><dd>{{ latest_notification.dateofapply|date:"d M Y" }}</dd>
+                        <dt>Last date</dt><dd>{{ latest_notification.lastdate|date:"d M Y" }}</dd>
+                        <dt>First allotment</dt><dd>{{ latest_notification.dateoffirstallotment|date:"d M Y" }}</dd>
+                        <dt>Second allotment</dt><dd>{{ latest_notification.dateofsecondallotment|date:"d M Y" }}</dd>
+                        <dt>Third allotment</dt><dd>{{ latest_notification.dateofthirdallotment|date:"d M Y" }}</dd>
+                        <dt>Closing date</dt><dd>{{ latest_notification.closingdate|date:"d M Y" }}</dd>
+                    </dl>
+                {% else %}
+                    <p class="dash-empty">No admission notification has been added yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About + video | Recent applications -->
+<div class="row dash-row">
+    <div class="col-md-8">
+        <div style="margin-bottom: 30px;">
+<div class="list-group">
+                            <a href="#" class="list-group-item active">
+                                <h4 class="list-group-item-heading">MaSCAMS</h4>
+                                <p class="list-group-item-text" style="line-height: 30px;">
+                                    Management Students Admission System helps to manage the admission process of management students
+                                </p>
+                            </a>
+                        </div>
+        </div>
+<div class="embed-responsive embed-responsive-16by9">
+                            <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0"></iframe>
+                        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-success">
+            <div class="panel-heading"><i class="fa fa-users fa-fw"></i> Recent Applications</div>
+            <div class="panel-body has-list">
+                {% if recent_applications %}
+                    <div class="list-group">
+                        {% for a in recent_applications %}
+                        <a href="#" class="list-group-item">
+                            <i class="fa fa-user fa-fw"></i> {{ a.applicantname }}
+                            <span class="pull-right text-muted small"><em>{{ a.percentage }}%</em></span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="dash-empty" style="padding: 15px;">No applications received yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Course seats | Allotment summary -->
+<div class="row dash-row" style="padding-bottom: 60px;">
+    <div class="col-md-8">
+        <div class="panel panel-default">
+            <div class="panel-heading"><i class="fa fa-institution fa-fw"></i> Course Seats</div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover dash-table" style="margin-bottom: 0;">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Department</th>
+                            <th>Total Seats</th>
+                            <th>Management Seats Left</th>
+                            <th>Special Seats</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in courses %}
+                        <tr>
+                            <td>{{ c.coursename }}</td>
+                            <td>{{ c.department.departmentname }}</td>
+                            <td>{{ c.noofseats }}</td>
+                            <td><span class="label label-info">{{ c.managementseats }}</span></td>
+                            <td>{{ c.vipseats }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="dash-empty">No courses have been added yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-info dash-summary">
+            <div class="panel-heading"><i class="fa fa-flag fa-fw"></i> Allotment Summary</div>
+            <div class="panel-body has-list">
+                <div class="list-group">
+                    <a href="#" class="list-group-item">Alloted <span class="pull-right label label-warning">{{ allotment_counts.alloted }}</span></a>
+                    <a href="#" class="list-group-item">Joined <span class="pull-right label label-success">{{ allotment_counts.joined }}</span></a>
+                    <a href="#" class="list-group-item">Excluded <span class="pull-right label label-danger">{{ allotment_counts.excluded }}</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

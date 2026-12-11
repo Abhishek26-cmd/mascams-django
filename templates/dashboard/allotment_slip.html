@@ -1,0 +1,84 @@
+{% extends 'dashboard/applicant_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}<style>
+    .form-table td { text-align: left; }
+    .form-table .photo-box { border: 5px solid #ddd; background: #fff; object-fit: cover; }
+    .form-table .radio-inline { font-weight: normal; margin-right: 14px; }
+    .form-table input[type="radio"], .form-table input[type="checkbox"] { margin-right: 4px; }
+    .slip-box { text-align: center; font-size: 17px; line-height: 1.9; padding: 20px 0 10px; }
+    .slip-box h1 { margin: 6px 0; }
+</style>
+<style>
+    .slip-value { display: inline-block; min-width: 320px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; background: #f7f7f7; white-space: pre-line; }
+</style>{% endblock %}
+
+{% block content %}
+<div class="admin-form">
+    <div id="printArea">
+        <table class="form-table">
+            <tr><td colspan="2"><h1>Application Details</h1></td></tr>
+{% if application %}
+            <tr>
+                <td class="lbl">Name</td>
+                <td><span class="slip-value">{{ application.applicantname }}</span></td>
+            </tr>
+            <tr>
+                <td class="lbl">Address</td>
+                <td><span class="slip-value">{{ application.address }}</span></td>
+            </tr>
+            <tr>
+                <td class="lbl">Pincode</td>
+                <td><span class="slip-value">{{ application.pincode }}</span></td>
+            </tr>
+            <tr>
+                <td class="lbl">Place of Birth</td>
+                <td><span class="slip-value">{{ application.placeofbirth }}</span></td>
+            </tr>
+            <tr>
+                <td class="lbl">Taluk</td>
+                <td><span class="slip-value">{{ application.taluk }}</span></td>
+            </tr>
+            <tr>
+                <td class="lbl">District</td>
+                <td><span class="slip-value">{{ application.district }}</span></td>
+            </tr>
+            <tr>
+                <td class="lbl">State</td>
+                <td><span class="slip-value">{{ application.state }}</span></td>
+            </tr>
+            <tr>
+                <td class="lbl">Country</td>
+                <td><span class="slip-value">{{ application.country }}</span></td>
+            </tr>
+{% endif %}
+            <tr><td colspan="2"><h1 style="margin-top: 30px;">Allotment Details</h1></td></tr>
+            <tr>
+                <td colspan="2">
+                    <div class="slip-box">
+                    {% if allotment %}
+                        Your Allotment ID: {{ allotment.allotmentid }} on {{ allotment.dateofallotment|date:"d-M-Y" }}<br />
+                        <h1>Course {{ allotment.course.coursename }}</h1>
+                        Status <b>{{ allotment.status }}</b><br />
+                        Date of Join <b>{% if allotment.dateofjoin %}{{ allotment.dateofjoin|date:"d-m-Y" }}{% else %}not fixed yet{% endif %}</b><br />
+                        {% if allotment.remarks %}Note : {{ allotment.remarks }}{% endif %}
+                    {% else %}
+                        No Allotment Now
+                    {% endif %}
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <p style="margin-top: 30px;"><button type="button" class="btn btn-primary" onclick="printPanel()">Print</button></p>
+</div>
+
+<script>
+    function printPanel() {
+        var panel = document.getElementById('printArea');
+        var w = window.open('', '', 'height=600,width=900');
+        w.document.write('<html><head><title>Allotment Slip</title></head><body>' + panel.innerHTML + '</body></html>');
+        w.document.close();
+        setTimeout(function () { w.print(); }, 500);
+    }
+</script>
+{% endblock %}

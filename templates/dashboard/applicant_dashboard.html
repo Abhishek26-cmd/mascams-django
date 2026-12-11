@@ -1,0 +1,158 @@
+{% extends 'dashboard/applicant_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}<style>
+    .form-table td { text-align: left; }
+    .form-table .photo-box { border: 5px solid #ddd; background: #fff; object-fit: cover; }
+    .form-table .radio-inline { font-weight: normal; margin-right: 14px; }
+    .form-table input[type="radio"], .form-table input[type="checkbox"] { margin-right: 4px; }
+    .slip-box { text-align: center; font-size: 17px; line-height: 1.9; padding: 20px 0 10px; }
+    .slip-box h1 { margin: 6px 0; }
+</style>{% endblock %}
+
+{% block content %}
+<div class="admin-form">
+{% if application %}
+    <div id="printArea">
+        <table class="form-table">
+            <tr><td colspan="2"><h1>Application Details</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.applicantname.id_for_label }}">Applicant Name</label></td>
+                <td>{{ form.applicantname }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.address.id_for_label }}">Address</label></td>
+                <td>{{ form.address }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.pincode.id_for_label }}">Pincode</label></td>
+                <td>{{ form.pincode }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.placeofbirth.id_for_label }}">Place of Birth</label></td>
+                <td>{{ form.placeofbirth }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.taluk.id_for_label }}">Taluk</label></td>
+                <td>{{ form.taluk }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.district.id_for_label }}">District</label></td>
+                <td>{{ form.district }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.state.id_for_label }}">State</label></td>
+                <td>{{ form.state }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.country.id_for_label }}">Country</label></td>
+                <td>{{ form.country }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.email.id_for_label }}">Email</label></td>
+                <td>{{ form.email }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.mobileno.id_for_label }}">Mobile</label></td>
+                <td>{{ form.mobileno }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofbirth.id_for_label }}">Date of Birth</label></td>
+                <td>{{ form.dateofbirth }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="id_gender_0">Gender</label></td>
+                <td>{% for radio in form.gender %}<label class="radio-inline">{{ radio.tag }} {{ radio.choice_label }}</label>{% endfor %}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.religion.id_for_label }}">Religion</label></td>
+                <td>{{ form.religion }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.community.id_for_label }}">Community</label></td>
+                <td>{{ form.community }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.martialstatus.id_for_label }}">Marital Status</label></td>
+                <td>{{ form.martialstatus }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.nameoffather.id_for_label }}">Name of Father</label></td>
+                <td>{{ form.nameoffather }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.nameofmother.id_for_label }}">Name of Mother</label></td>
+                <td>{{ form.nameofmother }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.occupationoffather.id_for_label }}">Occupation of Father</label></td>
+                <td>{{ form.occupationoffather }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.annualincome.id_for_label }}">Annual Income</label></td>
+                <td>{{ form.annualincome }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.nameofschool.id_for_label }}">Name of School</label></td>
+                <td>{{ form.nameofschool }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.totalmarksscored.id_for_label }}">Total Marks Scored</label></td>
+                <td>{{ form.totalmarksscored }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.percentage.id_for_label }}">Percentage</label></td>
+                <td>{{ form.percentage }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.firstoption.id_for_label }}">Option 1</label></td>
+                <td>{{ form.firstoption }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.secondoption.id_for_label }}">Option 2</label></td>
+                <td>{{ form.secondoption }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.thirdoption.id_for_label }}">Option 3</label></td>
+                <td>{{ form.thirdoption }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">Photo</td>
+                <td><img class="photo-box" width="150" height="200" alt="" src="{% if application.photo %}{{ application.photo.url }}{% else %}data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=={% endif %}"></td>
+            </tr>
+            <tr>
+                <td class="lbl">Signature</td>
+                <td><img class="photo-box" width="150" height="100" alt="" src="{% if application.signature %}{{ application.signature.url }}{% else %}data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=={% endif %}"></td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.user.id_for_label }}">User Name</label></td>
+                <td>{{ form.user }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.eligible.id_for_label }}">Eligibility Verification</label></td>
+                <td style="padding-top: 14px;">{{ form.eligible }} <label for="{{ form.eligible.id_for_label }}" style="font-weight: normal;">Eligible</label>
+                    <div style="margin-top: 10px;"><label for="{{ form.verificationdate.id_for_label }}" style="font-weight: normal; display: block; margin-bottom: 4px;">Verification Date</label>{{ form.verificationdate }}</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.remarks.id_for_label }}">Remarks</label></td>
+                <td>{{ form.remarks }}</td>
+            </tr>
+        </table>
+    </div>
+    <p style="margin-top: 20px;"><button type="button" class="btn btn-primary" onclick="printPanel()">Print</button></p>
+{% else %}
+    <h1>Application Details</h1>
+    <p style="margin-top: 30px;">We could not find an application for your account yet.</p>
+{% endif %}
+</div>
+
+<script>
+    function printPanel() {
+        var panel = document.getElementById('printArea');
+        var w = window.open('', '', 'height=600,width=900');
+        w.document.write('<html><head><title>Application Details</title><base href="' + location.origin + '/"></head><body>' + panel.innerHTML + '</body></html>');
+        w.document.close();
+        setTimeout(function () { w.print(); }, 500);
+    }
+</script>
+{% endblock %}

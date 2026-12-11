@@ -1,0 +1,65 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post" action="{% url 'course_list' %}">
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>Course Details</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.coursename.id_for_label }}">Course Name</label></td>
+                <td>{{ form.coursename }}{{ form.coursename.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.noofseats.id_for_label }}">No of Seats</label></td>
+                <td>{{ form.noofseats }}{{ form.noofseats.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.managementseats.id_for_label }}">Management Seats</label></td>
+                <td>{{ form.managementseats }}{{ form.managementseats.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.vipseats.id_for_label }}">Special Seats</label></td>
+                <td>{{ form.vipseats }}{{ form.vipseats.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.department.id_for_label }}">Department</label></td>
+                <td>{{ form.department }}{{ form.department.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" class="btn btn-success">Insert</button>
+                    {% if editing %}
+                    <button type="submit" class="btn btn-default" formaction="{% url 'course_list' %}?edit={{ editing.pk }}">Update</button>
+                    <button type="submit" class="btn btn-danger" formaction="{% url 'course_delete' editing.pk %}" formnovalidate
+                            onclick="return confirm('Delete this course?');">Delete</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-default" disabled>Update</button>
+                    <button type="submit" class="btn btn-danger" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead>
+                <tr><th></th><th>Id</th><th>Name of Course</th><th>Total Seats</th><th>Management Seats</th><th>Special Seats</th><th>Name of Department</th></tr>
+            </thead>
+            <tbody>
+                {% for o in courses %}
+                <tr{% if editing and editing.pk == o.courseid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'course_list' %}?edit={{ o.courseid }}">Select</a></td>
+                    <td>{{ o.courseid }}</td><td>{{ o.coursename }}</td><td>{{ o.noofseats }}</td><td>{{ o.managementseats }}</td><td>{{ o.vipseats }}</td><td>{{ o.department.departmentname }}</td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="7">No courses have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

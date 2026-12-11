@@ -1,0 +1,62 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}
+<style>.form-table .help { color: #888; font-size: 12px; margin-top: 4px; }</style>{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post" action="{% url 'user_list' %}">
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>User Details</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.username.id_for_label }}">User Name</label></td>
+                <td>{{ form.username }}{{ form.username.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.password.id_for_label }}">Password</label></td>
+                <td>{{ form.password }}{% if editing %}<div class="help">Leave blank to keep the current password.</div>{% endif %}{{ form.password.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.usertype.id_for_label }}">User Type</label></td>
+                <td>{{ form.usertype }}{{ form.usertype.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.approval.id_for_label }}">User Approval</label></td>
+                <td style="padding-top: 14px;">{{ form.approval }} <label for="{{ form.approval.id_for_label }}" style="font-weight: normal;">Approved</label>{{ form.approval.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" class="btn btn-success">Insert</button>
+                    {% if editing %}
+                    <button type="submit" class="btn btn-default" formaction="{% url 'user_list' %}?edit={{ editing.pk }}">Update</button>
+                    <button type="submit" class="btn btn-danger" formaction="{% url 'user_delete' editing.pk %}" formnovalidate
+                            onclick="return confirm('Delete this user?');">Delete</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-default" disabled>Update</button>
+                    <button type="submit" class="btn btn-danger" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead>
+                <tr><th></th><th>userid</th><th>username</th><th>usertypename</th><th>Approval</th></tr>
+            </thead>
+            <tbody>
+                {% for o in users %}
+                <tr{% if editing and editing.pk == o.userid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'user_list' %}?edit={{ o.userid }}">Select</a></td>
+                    <td>{{ o.userid }}</td><td>{{ o.username }}</td><td>{{ o.usertype.usertypename }}</td><td><input type="checkbox" disabled{% if o.approval %} checked{% endif %}></td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="5">No users have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

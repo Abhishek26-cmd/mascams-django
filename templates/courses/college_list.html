@@ -1,0 +1,61 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post" action="{% url 'college_list' %}">
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>College Details</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.collegename.id_for_label }}">Name of College</label></td>
+                <td>{{ form.collegename }}{{ form.collegename.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.address.id_for_label }}">Address</label></td>
+                <td>{{ form.address }}{{ form.address.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.affiliationnumber.id_for_label }}">Affiliation No</label></td>
+                <td>{{ form.affiliationnumber }}{{ form.affiliationnumber.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.phonenumber.id_for_label }}">Mobile Number</label></td>
+                <td>{{ form.phonenumber }}{{ form.phonenumber.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" class="btn btn-success">Insert</button>
+                    {% if editing %}
+                    <button type="submit" class="btn btn-default" formaction="{% url 'college_list' %}?edit={{ editing.pk }}">Update</button>
+                    <button type="submit" class="btn btn-danger" formaction="{% url 'college_delete' editing.pk %}" formnovalidate
+                            onclick="return confirm('Delete this college?');">Delete</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-default" disabled>Update</button>
+                    <button type="submit" class="btn btn-danger" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead>
+                <tr><th></th><th>Id</th><th>Name of College</th><th>Address</th><th>Affiliation Number</th><th>Phone</th></tr>
+            </thead>
+            <tbody>
+                {% for o in colleges %}
+                <tr{% if editing and editing.pk == o.collegeid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'college_list' %}?edit={{ o.collegeid }}">Select</a></td>
+                    <td>{{ o.collegeid }}</td><td>{{ o.collegename }}</td><td>{{ o.address }}</td><td>{{ o.affiliationnumber }}</td><td>{{ o.phonenumber }}</td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="6">No colleges have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

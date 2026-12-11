@@ -1,0 +1,90 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}
+<style>
+    .form-table .errorlist { margin-top: 4px; }
+    .form-table .btn-row .btn { margin-bottom: 6px; }
+    .grid-wrap table.grid th, .grid-wrap table.grid td { padding: 8px 10px; }
+    .grid-wrap table.grid td { white-space: nowrap; }
+    .grid-wrap table.grid td.wrap { white-space: normal; max-width: 240px; }
+</style>
+{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post" action="{% url 'allotment_list' %}">
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>Allotment Details</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofallotment.id_for_label }}">Date of Allotment</label></td>
+                <td>{{ form.dateofallotment }}{{ form.dateofallotment.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.applicant.id_for_label }}">Application</label></td>
+                <td>{{ form.applicant }}{{ form.applicant.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.course.id_for_label }}">Course</label></td>
+                <td>{{ form.course }}{{ form.course.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.status.id_for_label }}">Status</label></td>
+                <td>{{ form.status }}{{ form.status.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofjoin.id_for_label }}">Date of Joining</label></td>
+                <td>{{ form.dateofjoin }}{{ form.dateofjoin.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.remarks.id_for_label }}">Remarks</label></td>
+                <td>{{ form.remarks }}{{ form.remarks.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" class="btn btn-primary" formaction="{% url 'allotment_run' %}" formnovalidate
+                            title="Create New Allotment List"
+                            onclick="return confirm('Allot courses to every applicant who has no allotment yet?');">Allotment</button>
+                    <button type="submit" class="btn btn-warning" formaction="{% url 'allotment_clear' %}" formnovalidate
+                            title="Clear All Allotment List"
+                            onclick="return confirm('Remove ALL allotments? The seats will be given back to the courses.');">Remove All</button>
+                    <button type="submit" class="btn btn-success">Insert</button>
+                    {% if editing %}
+                    <button type="submit" class="btn btn-default" formaction="{% url 'allotment_list' %}?edit={{ editing.pk }}">Update</button>
+                    <button type="submit" class="btn btn-danger" formaction="{% url 'allotment_delete' editing.pk %}" formnovalidate
+                            onclick="return confirm('Delete this allotment?');">Delete</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-default" disabled>Update</button>
+                    <button type="submit" class="btn btn-danger" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead><tr><th></th><th>Allotmentid</th><th>Date of Allotment</th><th>Applicantid</th><th>Applicant Name</th><th>Course</th><th>Percentage</th><th>Status</th><th>Date of Join</th><th>Remarks</th><th>Courseid</th></tr></thead>
+            <tbody>
+                {% for o in allotments %}
+                <tr{% if editing and editing.pk == o.allotmentid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'allotment_list' %}?edit={{ o.allotmentid }}">Select</a></td>
+                    <td>{{ o.allotmentid }}</td>
+                    <td>{{ o.dateofallotment|date:"d-M-Y" }}</td>
+                    <td>{{ o.applicant_id }}</td>
+                    <td>{{ o.applicant.applicantname }}</td>
+                    <td>{{ o.course.coursename }}</td>
+                    <td>{{ o.applicant.percentage }}</td>
+                    <td>{{ o.status }}</td>
+                    <td>{{ o.dateofjoin|date:"d-M-Y" }}</td>
+                    <td class="wrap">{{ o.remarks|default_if_none:"" }}</td>
+                    <td>{{ o.course_id }}</td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="11">No allotments have been made yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

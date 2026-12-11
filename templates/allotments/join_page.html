@@ -1,0 +1,80 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}
+<style>
+    .grid-wrap table.grid th, .grid-wrap table.grid td { padding: 8px 8px; }
+    .grid-wrap table.grid td { white-space: nowrap; }
+    .grid-wrap table.grid td.wrap { white-space: normal; max-width: 240px; }
+    .join-hint { color: #888; font-size: 13px; text-align: center; margin: 0 0 6px; }
+</style>
+{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post"{% if editing %} action="{% url 'join_page' %}?edit={{ editing.pk }}"{% endif %}>
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>Joining Form</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofallotment.id_for_label }}">Date of Allotment</label></td>
+                <td>{{ form.dateofallotment }}{{ form.dateofallotment.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.applicant.id_for_label }}">Application</label></td>
+                <td>{{ form.applicant }}{{ form.applicant.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.course.id_for_label }}">Course</label></td>
+                <td>{{ form.course }}{{ form.course.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.status.id_for_label }}">Status</label></td>
+                <td>{{ form.status }}{{ form.status.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofjoin.id_for_label }}">Date of Joining</label></td>
+                <td>{{ form.dateofjoin }}{{ form.dateofjoin.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.remarks.id_for_label }}">Remarks</label></td>
+                <td>{{ form.remarks }}{{ form.remarks.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    {% if editing %}
+                    <button type="submit" class="btn btn-success">Join</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-success" disabled>Join</button>
+                    <div class="join-hint" style="margin-top: 10px;">Select from the allotted list below, enter the joining details and press Join.</div>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead><tr><th></th><th>Allotmentid</th><th>Date of Allotment</th><th>Applicantid</th><th>Applicant Name</th><th>Course</th><th>Percentage</th><th>Status</th><th>Date of Join</th><th>Remarks</th><th>Courseid</th></tr></thead>
+            <tbody>
+                {% for o in allotments %}
+                <tr{% if editing and editing.pk == o.allotmentid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'join_page' %}?edit={{ o.allotmentid }}">Select</a></td>
+                    <td>{{ o.allotmentid }}</td>
+                    <td>{{ o.dateofallotment|date:"d-M-Y" }}</td>
+                    <td>{{ o.applicant_id }}</td>
+                    <td>{{ o.applicant.applicantname }}</td>
+                    <td>{{ o.course.coursename }}</td>
+                    <td>{{ o.applicant.percentage }}</td>
+                    <td>{{ o.status }}</td>
+                    <td>{{ o.dateofjoin|date:"d-M-Y" }}</td>
+                    <td class="wrap">{{ o.remarks|default_if_none:"" }}</td>
+                    <td>{{ o.course_id }}</td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="11">No allotments have been made yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

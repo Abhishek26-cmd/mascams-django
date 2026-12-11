@@ -1,0 +1,310 @@
+{% load static %}<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="MaSCAMS">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+
+    <title>MaSCAMS - Management Students College Admission Management System</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/templatemo-lava.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl-carousel.css' %}">
+    <style>
+        .reg-wrap { min-height: 500px; margin-top: 110px; padding-bottom: 60px; text-align: center; }
+        .reg-wrap form { display: inline-block; text-align: left; }
+        .reg-table { margin: 0 auto; border-collapse: separate; border-spacing: 0 8px; }
+        .reg-table td { padding: 4px 10px; vertical-align: top; font-size: 14px; }
+        .reg-table td.lbl { text-align: right; white-space: nowrap; padding-top: 12px; font-weight: 600; }
+        .reg-table h2 { text-align: center; font-size: 30px; margin: 0 0 14px; }
+        .reg-table .step-title { text-align: center; font-size: 18px; font-weight: 600; padding-bottom: 10px; }
+        .reg-table input.form-control, .reg-table select.form-control {
+            width: 320px; height: 38px; padding: 0 10px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 14px; }
+        .reg-table textarea.form-control { width: 320px; height: auto; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .reg-table input[type="radio"] { width: auto; height: auto; margin: 0 4px 0 0; display: inline-block; }
+        .reg-table .radio-inline { font-weight: normal; margin-right: 14px; }
+        .reg-table input[type="file"] { width: 320px; height: auto; border: 0; padding: 0; background: none; font-size: 13px; }
+        .reg-table .photo-box { border: 5px solid #ddd; background: #fff; object-fit: cover; margin-bottom: 8px; }
+        .reg-table .errorlist { color: #c0392b; list-style: none; padding: 0; margin: 4px 0 0; font-size: 12px; }
+        .reg-table .msg-error { color: #c0392b; text-align: center; font-size: 13px; }
+        .reg-table .btn-row { text-align: center; padding-top: 16px; }
+        .reg-table .btn-row button, .reg-table .btn-row a.btn { margin: 0 6px; min-width: 110px; padding: 8px 18px; border: 1px solid #bbb; border-radius: 4px;
+            background: #f5f5f5; color: #222; font-size: 14px; cursor: pointer; display: inline-block; text-decoration: none; }
+        .reg-table .btn-row button.primary { background: #ffa311; border-color: #ffa311; color: #fff; font-weight: 600; }
+        .reg-table .btn-row button:disabled { opacity: .5; cursor: not-allowed; }
+        .reg-table .done td { text-align: center; }
+    </style>
+</head>
+<body>
+    <div>
+    <!-- ***** Preloader Start ***** -->
+    <div id="preloader">
+        <div class="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <!-- ***** Preloader End ***** -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="{% url 'home' %}" class="logo">
+                            MaSCAMS
+                        </a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="{% url 'home' %}">Home</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'home' %}#about">About</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'home' %}#login">Login</a>
+                            </li>
+                            <li class="submenu">
+                                <a href="">Admission</a>
+                                <ul>
+                                    <li><a href="" class="menu-item">Prospectus</a></li>
+                                    <li><a href="{% url 'register' %}">Registration</a></li>
+                                    <li><a href="" class="menu-item">FAQ's</a></li>
+                                    <li><a href="" class="menu-item">Blog</a></li>
+                                </ul>
+                            </li>
+                            <li class="scroll-to-section"><a href="#contact-us" class="menu-item">Contact Us</a></li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="reg-wrap">
+    {% if step == 1 %}
+    <form method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+        <table class="reg-table">
+            <tr><td colspan="2" class="step-title">Sign Up for Your New Account - Step 1</td></tr>
+            {% for message in messages %}<tr><td colspan="2" class="msg-error">{{ message }}</td></tr>{% endfor %}
+            <tr>
+                <td class="lbl"><label for="{{ account_form.username.id_for_label }}">User Name:</label></td>
+                <td>{{ account_form.username }}{{ account_form.username.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ account_form.password.id_for_label }}">Password:</label></td>
+                <td>{{ account_form.password }}{{ account_form.password.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ account_form.confirm_password.id_for_label }}">Confirm Password:</label></td>
+                <td>{{ account_form.confirm_password }}{{ account_form.confirm_password.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="button" onclick="if (confirm('Want to Exit')) { window.location.href = '{% url 'home' %}'; }">Cancel</button>
+                    <button type="submit" name="action" value="next" class="primary">Next</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    {% elif step == 2 %}
+    <form method="post" enctype="multipart/form-data" action="{% url 'register' %}">
+        {% csrf_token %}
+        <table class="reg-table">
+            <tr><td colspan="2"><h2>Application Details - Step 2</h2></td></tr>
+            {% if no_courses %}<tr><td colspan="2" class="msg-error">No courses are available yet, so applications cannot be submitted right now. Please try again later.</td></tr>{% endif %}
+            {% if form.errors %}<tr><td colspan="2" class="msg-error">Please correct the highlighted fields below.</td></tr>{% endif %}
+            <tr>
+                <td class="lbl"><label for="{{ form.applicantname.id_for_label }}">Applicant Name</label></td>
+                <td>{{ form.applicantname }}{{ form.applicantname.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.address.id_for_label }}">Address</label></td>
+                <td>{{ form.address }}{{ form.address.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.pincode.id_for_label }}">Pincode</label></td>
+                <td>{{ form.pincode }}{{ form.pincode.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.placeofbirth.id_for_label }}">Place of Birth</label></td>
+                <td>{{ form.placeofbirth }}{{ form.placeofbirth.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.taluk.id_for_label }}">Taluk</label></td>
+                <td>{{ form.taluk }}{{ form.taluk.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.district.id_for_label }}">District</label></td>
+                <td>{{ form.district }}{{ form.district.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.state.id_for_label }}">State</label></td>
+                <td>{{ form.state }}{{ form.state.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.country.id_for_label }}">Country</label></td>
+                <td>{{ form.country }}{{ form.country.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.email.id_for_label }}">Email</label></td>
+                <td>{{ form.email }}{{ form.email.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.mobileno.id_for_label }}">Mobile</label></td>
+                <td>{{ form.mobileno }}{{ form.mobileno.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofbirth.id_for_label }}">Date of Birth</label></td>
+                <td>{{ form.dateofbirth }}{{ form.dateofbirth.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="id_gender_0">Gender</label></td>
+                <td>{% for radio in form.gender %}<label class="radio-inline">{{ radio.tag }} {{ radio.choice_label }}</label>{% endfor %}{{ form.gender.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.religion.id_for_label }}">Religion</label></td>
+                <td>{{ form.religion }}{{ form.religion.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.community.id_for_label }}">Community</label></td>
+                <td>{{ form.community }}{{ form.community.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.martialstatus.id_for_label }}">Marital Status</label></td>
+                <td>{{ form.martialstatus }}{{ form.martialstatus.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.nameoffather.id_for_label }}">Name of Father</label></td>
+                <td>{{ form.nameoffather }}{{ form.nameoffather.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.nameofmother.id_for_label }}">Name of Mother</label></td>
+                <td>{{ form.nameofmother }}{{ form.nameofmother.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.occupationoffather.id_for_label }}">Occupation of Father</label></td>
+                <td>{{ form.occupationoffather }}{{ form.occupationoffather.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.annualincome.id_for_label }}">Annual Income</label></td>
+                <td>{{ form.annualincome }}{{ form.annualincome.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.nameofschool.id_for_label }}">Name of School</label></td>
+                <td>{{ form.nameofschool }}{{ form.nameofschool.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.totalmarksscored.id_for_label }}">Total Marks Scored</label></td>
+                <td>{{ form.totalmarksscored }}{{ form.totalmarksscored.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.percentage.id_for_label }}">Percentage</label></td>
+                <td>{{ form.percentage }}{{ form.percentage.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.firstoption.id_for_label }}">Option 1</label></td>
+                <td>{{ form.firstoption }}{{ form.firstoption.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.secondoption.id_for_label }}">Option 2</label></td>
+                <td>{{ form.secondoption }}{{ form.secondoption.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.thirdoption.id_for_label }}">Option 3</label></td>
+                <td>{{ form.thirdoption }}{{ form.thirdoption.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.photo.id_for_label }}">Photo</label></td>
+                <td>
+                    <img id="preview_photo" class="photo-box" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" style="width:150px;height:200px;" alt=""><br />
+                    {{ form.photo }}{{ form.photo.errors }}
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.signature.id_for_label }}">Signature</label></td>
+                <td>
+                    <img id="preview_signature" class="photo-box" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" style="width:150px;height:100px;" alt=""><br />
+                    {{ form.signature }}{{ form.signature.errors }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" name="action" value="previous" formnovalidate>Previous</button>
+                    <button type="button" onclick="if (confirm('Want to Exit')) { window.location.href = '{% url 'home' %}'; }">Cancel</button>
+                    <button type="submit" name="action" value="final" class="primary"{% if no_courses %} disabled{% endif %}>Final Submit</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+    <script>
+    // show the chosen photo / signature in its box before it is uploaded
+    ['photo', 'signature'].forEach(function (name) {
+        var input = document.getElementById('id_' + name), img = document.getElementById('preview_' + name);
+        if (!input || !img) { return; }
+        input.addEventListener('change', function () {
+            if (input.files && input.files[0]) { img.src = URL.createObjectURL(input.files[0]); img.style.visibility = 'visible'; }
+        });
+    });
+</script>
+
+    {% else %}
+    <table class="reg-table">
+        <tr><td colspan="2"><h2>Successfully Registered</h2></td></tr>
+        <tr class="done"><td class="lbl" style="text-align:right;">Registered User Name</td><td style="text-align:left; padding-top: 12px;">{{ registered_username }}</td></tr>
+        <tr class="done"><td colspan="2" style="color:#666; font-size: 13px;">You can log in once the admin has approved your account.</td></tr>
+        <tr>
+            <td colspan="2" class="btn-row"><a class="btn" href="{% url 'home' %}#login">Back to Login</a></td>
+        </tr>
+    </table>
+    {% endif %}
+    </div>
+
+    <footer id="contact-us">
+        <div class="container">
+            <div class="footer-content">
+                <div class="row">
+                    <div class="col-lg-12">
+                    <div class=" card-footer"><h3>Siena College of Professional Studies</h3>
+                     <p>Edacochin, Kerala, South India, PIN - 682 010</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="sub-footer">
+                        <p>Copyright &copy; 2023 MaSCAMS
+
+                        | Designed by <a rel="nofollow" href="">ABHISHEK SAJAN</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- jQuery -->
+    <script src="{% static 'js/jquery-2.1.0.min.js' %}"></script>
+
+    <!-- Bootstrap -->
+    <script src="{% static 'js/popper.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+
+    <!-- Plugins -->
+    <script src="{% static 'js/owl-carousel.js' %}"></script>
+    <script src="{% static 'js/scrollreveal.min.js' %}"></script>
+    <script src="{% static 'js/waypoints.min.js' %}"></script>
+    <script src="{% static 'js/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'js/imgfix.min.js' %}"></script>
+
+    <!-- Global Init -->
+    <script src="{% static 'js/custom.js' %}"></script> 
+    </div>
+
+    </div>
+</body>
+</html>

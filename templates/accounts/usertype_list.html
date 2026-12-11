@@ -1,0 +1,49 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post" action="{% url 'usertype_list' %}">
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>User Type Details</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.usertypename.id_for_label }}">User type Name</label></td>
+                <td>{{ form.usertypename }}{{ form.usertypename.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" class="btn btn-success">Insert</button>
+                    {% if editing %}
+                    <button type="submit" class="btn btn-default" formaction="{% url 'usertype_list' %}?edit={{ editing.pk }}">Update</button>
+                    <button type="submit" class="btn btn-danger" formaction="{% url 'usertype_delete' editing.pk %}" formnovalidate
+                            onclick="return confirm('Delete this user type?');">Delete</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-default" disabled>Update</button>
+                    <button type="submit" class="btn btn-danger" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead>
+                <tr><th></th><th>usertypeid</th><th>usertypename</th></tr>
+            </thead>
+            <tbody>
+                {% for o in usertypes %}
+                <tr{% if editing and editing.pk == o.usertypeid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'usertype_list' %}?edit={{ o.usertypeid }}">Select</a></td>
+                    <td>{{ o.usertypeid }}</td><td>{{ o.usertypename }}</td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="3">No user types have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

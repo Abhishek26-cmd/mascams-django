@@ -1,0 +1,53 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post" action="{% url 'department_list' %}">
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>Department Details</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.departmentname.id_for_label }}">Name of Department</label></td>
+                <td>{{ form.departmentname }}{{ form.departmentname.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.college.id_for_label }}">College</label></td>
+                <td>{{ form.college }}{{ form.college.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" class="btn btn-success">Insert</button>
+                    {% if editing %}
+                    <button type="submit" class="btn btn-default" formaction="{% url 'department_list' %}?edit={{ editing.pk }}">Update</button>
+                    <button type="submit" class="btn btn-danger" formaction="{% url 'department_delete' editing.pk %}" formnovalidate
+                            onclick="return confirm('Delete this department?');">Delete</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-default" disabled>Update</button>
+                    <button type="submit" class="btn btn-danger" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead>
+                <tr><th></th><th>Id</th><th>Name of Department</th><th>Name of College</th></tr>
+            </thead>
+            <tbody>
+                {% for o in departments %}
+                <tr{% if editing and editing.pk == o.departmentid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'department_list' %}?edit={{ o.departmentid }}">Select</a></td>
+                    <td>{{ o.departmentid }}</td><td>{{ o.departmentname }}</td><td>{{ o.college.collegename }}</td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="4">No departments have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

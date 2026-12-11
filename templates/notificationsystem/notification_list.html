@@ -1,0 +1,81 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}
+<style>
+.grid-wrap table.grid td { white-space: nowrap; }
+.grid-wrap table.grid td:nth-child(3), .grid-wrap table.grid td:nth-child(10) { white-space: normal; min-width: 200px; max-width: 280px; }
+</style>{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="post" action="{% url 'notification_list' %}">
+        {% csrf_token %}
+        <table class="form-table">
+            <tr><td colspan="2"><h1>Notifications</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.notificationdesc.id_for_label }}">Description</label></td>
+                <td>{{ form.notificationdesc }}{{ form.notificationdesc.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofapply.id_for_label }}">Opening Date</label></td>
+                <td>{{ form.dateofapply }}{{ form.dateofapply.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.lastdate.id_for_label }}">Last Date</label></td>
+                <td>{{ form.lastdate }}{{ form.lastdate.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateoffirstallotment.id_for_label }}">Date of First Allotment</label></td>
+                <td>{{ form.dateoffirstallotment }}{{ form.dateoffirstallotment.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofsecondallotment.id_for_label }}">Date of Second Allotment</label></td>
+                <td>{{ form.dateofsecondallotment }}{{ form.dateofsecondallotment.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.dateofthirdallotment.id_for_label }}">Date of Third Allotment</label></td>
+                <td>{{ form.dateofthirdallotment }}{{ form.dateofthirdallotment.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.closingdate.id_for_label }}">Admission Closing Date</label></td>
+                <td>{{ form.closingdate }}{{ form.closingdate.errors }}</td>
+            </tr>
+            <tr>
+                <td class="lbl"><label for="{{ form.remarks.id_for_label }}">Remarks</label></td>
+                <td>{{ form.remarks }}{{ form.remarks.errors }}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="btn-row">
+                    <button type="submit" class="btn btn-success">Insert</button>
+                    {% if editing %}
+                    <button type="submit" class="btn btn-default" formaction="{% url 'notification_list' %}?edit={{ editing.pk }}">Update</button>
+                    <button type="submit" class="btn btn-danger" formaction="{% url 'notification_delete' editing.pk %}" formnovalidate
+                            onclick="return confirm('Delete this notification?');">Delete</button>
+                    {% else %}
+                    <button type="submit" class="btn btn-default" disabled>Update</button>
+                    <button type="submit" class="btn btn-danger" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="grid-wrap">
+        <table class="grid">
+            <thead>
+                <tr><th></th><th>ID</th><th>Notification Description</th><th>Opening Date</th><th>Application Closing Date</th><th>First Allotment</th><th>Second Allotment</th><th>Third Allotment</th><th>Admission Closing Date</th><th>Remarks</th></tr>
+            </thead>
+            <tbody>
+                {% for o in notifications %}
+                <tr{% if editing and editing.pk == o.notificationid %} class="selected"{% endif %}>
+                    <td><a href="{% url 'notification_list' %}?edit={{ o.notificationid }}">Select</a></td>
+                    <td>{{ o.notificationid }}</td><td>{{ o.notificationdesc }}</td><td>{{ o.dateofapply|date:"d-M-Y" }}</td><td>{{ o.lastdate|date:"d-M-Y" }}</td><td>{{ o.dateoffirstallotment|date:"d-M-Y" }}</td><td>{{ o.dateofsecondallotment|date:"d-M-Y" }}</td><td>{{ o.dateofthirdallotment|date:"d-M-Y" }}</td><td>{{ o.closingdate|date:"d-M-Y" }}</td><td>{{ o.remarks|default_if_none:"" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td class="empty" colspan="10">No notifications have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

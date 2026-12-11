@@ -1,0 +1,92 @@
+{% extends 'dashboard/staff_base.html' %}
+
+{% block head %}{% include 'courses/admin_form_styles.html' %}
+<style>
+    .form-table .form-control { width: 240px; }
+    .grid-wrap table.grid th, .grid-wrap table.grid td { padding: 8px 7px; white-space: nowrap; }
+    .grid-wrap table.grid td.wrap { white-space: normal; max-width: 240px; }
+    /* these two only show up on the printed page */
+    .print-title, .print-line { display: none; }
+</style>
+{% endblock %}
+
+{% block staff_content %}
+<div class="admin-form">
+    <form method="get">
+        <table class="form-table">
+            <tr><td colspan="2"><h1>{{ title }}</h1></td></tr>
+            <tr>
+                <td class="lbl"><label for="course">Course</label></td>
+                <td>
+                    <select name="course" id="course" class="form-control" onchange="this.form.submit()">
+                        {% for c in courses %}
+                        <option value="{{ c.pk }}"{% if course and course.pk == c.pk %} selected{% endif %}>{{ c.coursename }}</option>
+                        {% empty %}
+                        <option value="">No courses yet</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            {% if with_status %}
+            <tr>
+                <td class="lbl"><label for="status">Status</label></td>
+                <td>
+                    <select name="status" id="status" class="form-control" onchange="this.form.submit()">
+                        {% for s in statuses %}
+                        <option value="{{ s }}"{% if s == status %} selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            {% endif %}
+        </table>
+    </form>
+
+    <div id="printArea">
+        <h2 class="print-title">{{ title }}</h2>
+        <p class="print-line">Course: <b>{% if course %}{{ course.coursename }}{% else %}-{% endif %}</b>{% if with_status %} &nbsp;|&nbsp; Status: <b>{{ status }}</b>{% endif %}</p>
+        <div class="grid-wrap">
+            <table class="grid">
+                <thead>
+                    <tr>
+                        <th>Rank</th><th>Allotmentid</th><th>Date of Allotment</th><th>Applicantid</th><th>Applicant Name</th>
+                        <th>Course</th><th>Percentage</th><th>Status</th><th>Date of Join</th><th>Remarks</th><th>Courseid</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in rows %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ o.allotmentid }}</td>
+                        <td>{{ o.dateofallotment|date:"d-M-Y" }}</td>
+                        <td>{{ o.applicant_id }}</td>
+                        <td>{{ o.applicant.applicantname }}</td>
+                        <td>{{ o.course.coursename }}</td>
+                        <td>{{ o.applicant.percentage }}</td>
+                        <td>{{ o.status }}</td>
+                        <td>{{ o.dateofjoin|date:"d-M-Y" }}</td>
+                        <td class="wrap">{{ o.remarks|default_if_none:"" }}</td>
+                        <td>{{ o.course_id }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td class="empty" colspan="11">Nothing to show for this selection.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p style="margin-top: 30px;"><button type="button" class="btn btn-primary" onclick="printReport()">Print</button></p>
+</div>
+
+<script>
+    function printReport() {
+        var area = document.getElementById('printArea');
+        var w = window.open('', '', 'height=600,width=900');
+        var css = 'body{font-family:Arial,sans-serif;padding:20px} table{border-collapse:collapse;width:100%} th,td{border:1px solid #888;padding:5px 8px;font-size:12px;text-align:left} th{background:#ddd}';
+        w.document.write('<html><head><title>{{ title }}</title><style>' + css + '</style></head><body>' + area.innerHTML + '</body></html>');
+        w.document.close();
+        setTimeout(function () { w.print(); }, 500);
+    }
+</script>
+{% endblock %}

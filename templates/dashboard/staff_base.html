@@ -1,0 +1,125 @@
+{% load static %}<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MaSCAMS - Management Students College Admission Management System</title>
+
+    <!-- BOOTSTRAP STYLES-->
+    <link href="{% static 'staffui/css/bootstrap.css' %}" rel="stylesheet" />
+    <!-- FONTAWESOME STYLES-->
+    <link href="{% static 'staffui/css/font-awesome.css' %}" rel="stylesheet" />
+    <!--CUSTOM BASIC STYLES-->
+    <link href="{% static 'staffui/css/basic.css' %}" rel="stylesheet" />
+    <!--CUSTOM MAIN STYLES-->
+    <link href="{% static 'staffui/css/custom.css' %}" rel="stylesheet" />
+    <!-- GOOGLE FONTS-->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type="text/css" />
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div id="wrapper">
+        <nav class="navbar navbar-default navbar-cls-top " role="navigation" style="margin-bottom: 0">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".sidebar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="{% url 'staff_dashboard' %}">MaSCAMS</a>
+            </div>
+
+            <div class="header-right">
+                <h1 style="margin-top:0px">Management Students College Admission Management</h1>
+            </div>
+        </nav>
+        <!-- /. NAV TOP  -->
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    <li>
+                        <div class="user-img-div">
+                            <img src="{% static 'staffui/img/user.png' %}" class="img-thumbnail" />
+
+                            <div class="inner-text">
+                                {{ request.session.username }}
+                                <br />
+                                <small>Login : {% now "d-m-Y h:i:s" %} </small><br />
+                                <a href="{% url 'logout' %}" class="btn btn-danger" title="Logout"><i class="fa fa-exclamation-circle fa-2x"></i></a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li>
+                        <a class="active-menu" href="{% url 'staff_dashboard' %}"><i class="fa fa-dashboard "></i>Dashboard</a>
+                    </li>
+                    {% if request.session.usertypename == 'Admin' %}
+                    <li>
+                        <a href="#"><i class="fa fa-desktop "></i>Administrator <span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="{% url 'college_list' %}"><i class="fa fa-toggle-on"></i>College</a></li>
+                            <li><a href="{% url 'department_list' %}"><i class="fa fa-bell "></i>Department</a></li>
+                            <li><a href="{% url 'course_list' %}"><i class="fa fa-circle-o "></i>Course</a></li>
+                            <li><a href="{% url 'notification_list' %}"><i class="fa fa-info"></i>Notification</a></li>
+                            <li><a href="{% url 'application_list' %}"><i class="fa fa-bug "></i>Application</a></li>
+                            <li><a href="{% url 'allotment_list' %}"><i class="fa fa-institution"></i>Allotment</a></li>
+                            <li><a href="{% url 'join_page' %}"><i class="fa fa-anchor fa"></i>Join</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-yelp "></i>User Management<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="{% url 'usertype_list' %}"><i class="fa fa-coffee"></i>User Type</a></li>
+                            <li><a href="{% url 'user_list' %}"><i class="fa fa-flash "></i>User</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{% url 'join_page' %}"><i class="fa fa-anchor fa"></i>Join</a>
+                    </li>
+                    {% endif %}
+                    <li>
+                        <a href="{% url 'rank_table' %}"><i class="fa fa-flash "></i>Rank Tables </a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-bicycle "></i>Reports <span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="{% url 'join_report' %}"><i class="fa fa-desktop "></i>Join Report</a></li>
+                            <li><a href="{% url 'status_report' %}"><i class="fa fa-code "></i>Status Report</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <!-- /. NAV SIDE  -->
+        <div id="page-wrapper">
+            <div id="page-inner">
+                <div>
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+                    {% endfor %}
+                    {% block staff_content %}{% endblock %}
+                </div>
+            </div>
+            <!-- /. PAGE INNER  -->
+        </div>
+        <!-- /. PAGE WRAPPER  -->
+    </div>
+    <!-- /. WRAPPER  -->
+
+    <div id="footer-sec">
+        &copy; 2023 MaSCAMS | Design By : <a href="" target="_blank">ABHISHEK SAJAN</a>
+    </div>
+    <!-- /. FOOTER  -->
+    <!-- SCRIPTS -AT THE BOTOM TO REDUCE THE LOAD TIME-->
+    <!-- JQUERY SCRIPTS -->
+    <script src="{% static 'staffui/js/jquery-1.10.2.js' %}"></script>
+    <!-- BOOTSTRAP SCRIPTS -->
+    <script src="{% static 'staffui/js/bootstrap.js' %}"></script>
+    <!-- METISMENU SCRIPTS -->
+    <script src="{% static 'staffui/js/jquery.metisMenu.js' %}"></script>
+    <!-- CUSTOM SCRIPTS -->
+    <script src="{% static 'staffui/js/custom.js' %}"></script>
+</body>
+</html>
